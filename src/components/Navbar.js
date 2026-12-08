@@ -3,12 +3,12 @@ import Image from "next/image";
 import { Button } from "@/components/ui";
 
 const LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/work" },
-  { label: "Clients", href: "/clients" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Home", href: "/#home" },
+  { label: "About Us", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Our Work", href: "/#work" },
+  { label: "Clients", href: "/#clients" },
+  { label: "Pricing", href: "/#pricing" },
 ];
 
 export default function Navbar() {
@@ -44,13 +44,18 @@ export default function Navbar() {
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 lg:h-20 items-center justify-between">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3" aria-label="Purple Studio Hub home">
+          <a href="/#home" className="flex items-center gap-3" aria-label="Purple Studio Hub home">
             <Image
-              src="/psh-logo.png"
+              src="/psh-logo-mark.png"
               alt="Purple Studio Hub logo"
-              width={40}
-              height={40}
-              className="h-9 w-9 lg:h-10 lg:w-10 object-contain"
+              width={44}
+              height={44}
+              className="h-10 w-10 lg:h-11 lg:w-11 object-contain"
+              style={{
+                filter: solid
+                  ? "brightness(0) saturate(100%) invert(19%) sepia(23%) saturate(2460%) hue-rotate(244deg) brightness(91%) contrast(91%)"
+                  : "none",
+              }}
               priority
             />
             <span className={`leading-tight ${textColor}`}>
@@ -75,7 +80,7 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden lg:block">
-            <Button href="#contact" variant="outline" className="text-sm">
+            <Button href="/#contact" variant="outline" className="text-sm">
               Book a Free Call
             </Button>
           </div>
@@ -116,7 +121,7 @@ export default function Navbar() {
               </li>
             ))}
             <li className="pt-2">
-              <Button href="#contact" variant="primary" className="w-full justify-center">
+              <Button href="/#contact" onClick={() => setOpen(false)} variant="primary" className="w-full justify-center">
                 Book a Free Call
               </Button>
             </li>

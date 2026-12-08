@@ -38,6 +38,14 @@ function HookIcon() {
     </svg>
   );
 }
+function InfluencerIcon() {
+  return (
+    <svg className={ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <circle cx="9" cy="7" r="3" />
+      <path d="M3 21v-2a6 6 0 0112 0v2M16 4a3 3 0 010 6M18 14a5 5 0 013 5v2" strokeLinecap="round" />
+    </svg>
+  );
+}
 function PriceIcon() {
   return (
     <svg className={ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -52,6 +60,7 @@ const FEATURES = [
   { title: "Sharp Content Strategy", blurb: "Every post has a purpose to grow your reach, engagement & sales.", Icon: TargetIcon },
   { title: "High Quality Reels", blurb: "Professionally edited reels that stop the scroll and drive results.", Icon: ReelIcon },
   { title: "Hook-Based Reel Scripts", blurb: "Powerful hooks in the first 3 seconds that get more views.", Icon: HookIcon },
+  { title: "Influencer Content", blurb: "Delivering relevant influencers matching your brand's vibe and audience", Icon: InfluencerIcon },
   { title: "Best Pricing", blurb: "Premium quality work at the most competitive and transparent pricing.", Icon: PriceIcon },
 ];
 
@@ -66,7 +75,7 @@ export default function WhyChooseUs() {
             We don&apos;t just post content. We build brands people remember.
           </h2>
         </div>
-        <div className="reveal mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:divide-x lg:divide-black/10">
+        <div className="reveal mt-14 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-4 xl:divide-x xl:divide-black/10">
           {FEATURES.map(({ title, blurb, Icon }) => (
             <div key={title} className="text-center lg:px-5">
               <div className="flex justify-center">

@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 const QUICK_LINKS = [
-  ["Home", "/"],
-  ["About Us", "/about"],
-  ["Services", "/services"],
-  ["Our Work", "/work"],
-  ["Pricing", "/pricing"],
+  ["Home", "/#home"],
+  ["About Us", "/#about"],
+  ["Services", "/#services"],
+  ["Our Work", "/#work"],
+  ["Pricing", "/#pricing"],
 ];
 
 const SERVICES = [
@@ -38,7 +38,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3">
-              <Image src="/psh-logo.png" alt="Purple Studio Hub logo" width={40} height={40} className="h-9 w-9 object-contain" />
+              <Image src="/psh-logo-mark.png" alt="Purple Studio Hub logo" width={44} height={44} className="h-9 w-9 object-contain" />
               <span className="leading-tight">
                 <span className="block text-sm font-extrabold tracking-wide">PURPLE</span>
                 <span className="block text-[10px] font-semibold tracking-[0.25em]">STUDIO HUB</span>

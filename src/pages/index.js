@@ -3,9 +3,10 @@ import Hero from "@/components/home/Hero";
 import StatsBar from "@/components/home/StatsBar";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import WhoWeHelp from "@/components/home/WhoWeHelp";
-import OurWork from "@/components/home/OurWork";
-import BrandsTestimonials from "@/components/home/BrandsTestimonials";
-import CtaBand from "@/components/home/CtaBand";
+import About from "@/components/sections/About";
+import Work from "@/components/sections/Work";
+import Clients from "@/components/sections/Clients";
+import Pricing from "@/components/sections/Pricing";
 
 export default function Home() {
   return (
@@ -17,10 +18,11 @@ export default function Home() {
       <Hero />
       <StatsBar />
       <WhyChooseUs />
+      <About />
       <WhoWeHelp />
-      <OurWork />
-      <BrandsTestimonials />
-      <CtaBand />
+      <Work />
+      <Clients />
+      <Pricing />
     </Layout>
   );
 }

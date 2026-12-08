@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui";
 import { useReveal } from "@/components/useReveal";
@@ -22,6 +23,7 @@ const AVATARS = [
 ];
 
 function Sparkline({ className = "" }) {
+  const gradientId = useId();
   return (
     <svg viewBox="0 0 120 36" className={`${className} text-purple-light`} fill="none" aria-hidden="true">
       <path
@@ -33,11 +35,11 @@ function Sparkline({ className = "" }) {
       />
       <path
         d="M2 30 L18 24 L34 27 L50 16 L66 20 L82 10 L98 13 L118 3 V36 H2 Z"
-        fill="url(#spark)"
+        fill={`url(#${gradientId})`}
         opacity="0.35"
       />
       <defs>
-        <linearGradient id="spark" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#7C3AED" stopOpacity="0.6" />
           <stop offset="1" stopColor="#7C3AED" stopOpacity="0" />
         </linearGradient>
@@ -139,6 +141,7 @@ export default function Hero() {
   const ref = useReveal();
   return (
     <section
+      id="home"
       ref={ref}
       className="relative overflow-hidden bg-gradient-to-b from-ink to-ink-2 pt-28 pb-40 lg:pt-36"
     >
@@ -148,8 +151,9 @@ export default function Hero() {
         {/* Left */}
         <div className="reveal">
           <span className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] tracking-wide text-white/80">
-            <span className="font-bold text-white">SOCIAL MEDIA MANAGEMENT</span>
-            <span className="ml-1 uppercase">that drives real growth</span>
+            <span>Get</span>
+            <span className="ml-[0.25em] font-bold text-white">Creators and Content</span>
+            <span className="ml-1">that drive real growth</span>
           </span>
           <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-6xl">
             We Create Content.
@@ -158,8 +162,8 @@ export default function Hero() {
           </h1>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted-light">
             We help brands and personal brands build a powerful online presence
-            with strategy-driven content, high-quality reels, and stunning
-            Instagram feeds.
+            with strategy-driven content, high-quality reels, relevant
+            influencers, and stunning Instagram feeds.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <Button href="#contact" variant="primary">
@@ -181,7 +185,7 @@ export default function Hero() {
               ))}
             </div>
             <div className="text-white">
-              <p className="text-lg font-bold leading-none">120+</p>
+              <p className="text-lg font-bold leading-none">550+</p>
               <p className="text-xs text-muted-light">Brands Trust Us</p>
             </div>
           </div>
