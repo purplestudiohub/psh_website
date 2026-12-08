@@ -16,7 +16,7 @@ export default function Layout({
   title,
   description,
   path = "/",
-  image = "/psh-logo.png",
+  image = "/psh-logo-social.png",
   children,
 }) {
   const url = `${SITE_URL}${path}`;
@@ -31,8 +31,8 @@ export default function Layout({
 
         {/* Favicons */}
         <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" href="/psh-logo.png" />
-        <link rel="apple-touch-icon" href="/psh-logo.png" />
+        <link rel="icon" type="image/png" href="/psh-logo-icon.png" />
+        <link rel="apple-touch-icon" href="/psh-logo-icon.png" />
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />

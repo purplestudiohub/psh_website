@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/ui";
 import { useReveal } from "@/components/useReveal";
 
 const DATA = {
+  Influencers: [],
   Reels: [
     { img: "/assets/blg1.png", title: "3 Habits That Changed My Life", views: "128K" },
     { img: "/assets/skincare2.png", title: "Skincare Myths You Still Believe", views: "94K" },
@@ -13,21 +14,13 @@ const DATA = {
     { img: "/assets/ugc.png", title: "Real Results, Real People", views: "122K" },
     { img: "/assets/blg4.png", title: "How We Helped This Brand 10X Their Reach", views: "203K" },
   ],
-  "Instagram Feeds": [
+  "Instagram Grids": [
     { img: "/assets/fashion4.png", title: "Fashion Brand Feed Revamp", views: "64K" },
     { img: "/assets/shoes.png", title: "Footwear Launch Grid", views: "48K" },
     { img: "/assets/skincare2.png", title: "Skincare Aesthetic Feed", views: "72K" },
     { img: "/assets/men-brands.png", title: "Menswear Brand Identity", views: "39K" },
     { img: "/assets/blg5.png", title: "Cohesive Colour Story", views: "55K" },
     { img: "/assets/ugc4.png", title: "UGC-Driven Feed", views: "81K" },
-  ],
-  "Static Posts": [
-    { img: "/assets/blg6.png", title: "Carousel That Converted", views: "44K" },
-    { img: "/assets/brand-skin.png", title: "Product Spotlight Post", views: "37K" },
-    { img: "/assets/shoes2.png", title: "Sale Announcement Design", views: "52K" },
-    { img: "/assets/blg2.png", title: "Educational Infographic", views: "61K" },
-    { img: "/assets/fashion.png", title: "Brand Story Post", views: "29K" },
-    { img: "/assets/blg3.png", title: "Testimonial Highlight", views: "33K" },
   ],
 };
 
@@ -72,11 +65,11 @@ export default function OurWork() {
   };
 
   return (
-    <section id="work" ref={ref} className="bg-purple-soft/40 py-20 sm:py-24">
+    <section ref={ref} className="bg-purple-soft/40 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="reveal text-center">
           <Eyebrow>Our Work</Eyebrow>
-          <h2 className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">
+          <h2 id="work-heading" className="mt-3 text-3xl font-extrabold text-ink sm:text-4xl">
             Creatives that look good. Reels that get results.
           </h2>
         </div>
@@ -105,6 +98,11 @@ export default function OurWork() {
             aria-live="polite"
             className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2"
           >
+            {DATA[tab].length === 0 && (
+              <p className="w-full py-16 text-center text-muted">
+                Influencer content coming soon.
+              </p>
+            )}
             {DATA[tab].map((card, i) => (
               <article
                 key={`${tab}-${i}`}
@@ -123,6 +121,7 @@ export default function OurWork() {
           </div>
 
           {/* Arrows */}
+          {DATA[tab].length > 0 && (
           <div className="mt-6 flex justify-center gap-3 lg:mt-0">
             <div className="lg:absolute lg:-left-4 lg:top-1/2 lg:-translate-y-1/2">
               <ArrowBtn dir="left" onClick={() => scroll("left")} />
@@ -131,6 +130,7 @@ export default function OurWork() {
               <ArrowBtn dir="right" onClick={() => scroll("right")} />
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>

@@ -48,7 +48,7 @@ export function Stars({ count = 5, className = "h-4 w-4" }) {
 export function Eyebrow({ children, className = "" }) {
   return (
     <p
-      className={`text-xs font-semibold tracking-[0.2em] uppercase text-purple ${className}`}
+      className={`text-sm font-semibold tracking-[0.2em] uppercase text-purple ${className}`}
     >
       {children}
     </p>
@@ -56,7 +56,8 @@ export function Eyebrow({ children, className = "" }) {
 }
 
 export function Button({
-  href = "#contact",
+  href = "/#contact",
+  onClick,
   children,
   variant = "primary",
   className = "",
@@ -70,7 +71,7 @@ export function Button({
     link: "text-current hover:text-purple underline underline-offset-4 px-0 py-0",
   };
   return (
-    <a href={href} className={`${base} ${styles[variant]} ${className}`}>
+    <a href={href} onClick={onClick} className={`${base} ${styles[variant]} ${className}`}>
       {children}
       <ArrowIcon />
     </a>

@@ -27,7 +27,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      "The hook-based reels actually work. We went from a few hundred views to consistently crossing 100K.",
+      "The hook-based reels have transformed our content performance, driving impressive growth in views, reach, and engagement. We’re extremely happy with the results!",
     name: "Indus Roots",
     avatar: "/assets/skincare2.png",
   },
